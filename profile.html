@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Profile</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="topbar">
+    <span class="menu-btn" onclick="openMenu()">☰</span>
+    <h2>User Profile</h2>
+</header>
+
+<div id="sideMenu" class="side-menu">
+    <a href="javascript:void(0)" onclick="closeMenu()">✖ Close</a>
+    <a href="index.html">Home</a>
+    <a href="profile.html">Profile</a>
+    <a href="exercises.html">Exercises</a>
+    <a href="plans.html">Workout Plans</a>
+    <a href="bmi.html">BMI Calculator</a>
+</div>
+
+<section class="content">
+
+    <label>Name</label><br>
+    <input type="text" id="name"><br><br>
+
+    <label>Age</label><br>
+    <input type="number" id="age"><br><br>
+
+    <label>Height (cm)</label><br>
+    <input type="number" id="height"><br><br>
+
+    <label>Weight (kg)</label><br>
+    <input type="number" id="weight"><br><br>
+
+    <button onclick="saveProfile()">Save Profile</button>
+
+    <h3 id="output"></h3>
+
+</section>
+
+<script src="js/menu.js"></script>
+
+<script>
+function saveProfile() {
+    let name = document.getElementById("name").value;
+    let age = document.getElementById("age").value;
+    let height = document.getElementById("height").value;
+    let weight = document.getElementById("weight").value;
+
+    document.getElementById("output").innerHTML =
+        "Name: " + name + "<br>" +
+        "Age: " + age + "<br>" +
+        "Height: " + height + " cm<br>" +
+        "Weight: " + weight + " kg";
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>BMI Calculator</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="topbar">
+    <span class="menu-btn" onclick="openMenu()">☰</span>
+    <h2>BMI Calculator</h2>
+</header>
+
+<div id="sideMenu" class="side-menu">
+    <a href="javascript:void(0)" onclick="closeMenu()">✖ Close</a>
+    <a href="index.html">Home</a>
+    <a href="profile.html">Profile</a>
+    <a href="exercises.html">Exercises</a>
+    <a href="plans.html">Workout Plans</a>
+    <a href="bmi.html">BMI Calculator</a>
+</div>
+
+<section class="content">
+
+    <label>Height (cm)</label><br>
+    <input type="number" id="height"><br><br>
+
+    <label>Weight (kg)</label><br>
+    <input type="number" id="weight"><br><br>
+
+    <button onclick="calculateBMI()">Calculate BMI</button>
+
+    <h3 id="result"></h3>
+    <p id="status"></p>
+
+</section>
+
+<script src="js/menu.js"></script>
+
+<script>
+function calculateBMI() {
+    let height = document.getElementById("height").value;
+    let weight = document.getElementById("weight").value;
+
+    if (height === "" || weight === "") {
+        document.getElementById("result").innerHTML = "Please enter values";
+        return;
+    }
+
+    height = height / 100; // cm to meter
+    let bmi = (weight / (height * height)).toFixed(2);
+
+    document.getElementById("result").innerHTML = "Your BMI: " + bmi;
+
+    if (bmi < 18.5) {
+        document.getElementById("status").innerHTML = "Underweight";
+    } else if (bmi < 24.9) {
+        document.getElementById("status").innerHTML = "Normal weight";
+    } else if (bmi < 29.9) {
+        document.getElementById("status").innerHTML = "Overweight";
+    } else {
+        document.getElementById("status").innerHTML = "Obese";
+    }
+}
+</script>
+
+</body>
+</html>

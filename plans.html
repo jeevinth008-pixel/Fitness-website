@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Workout Plans</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="topbar">
+    <span class="menu-btn" onclick="openMenu()">☰</span>
+    <h2>Workout Plans</h2>
+</header>
+
+<div id="sideMenu" class="side-menu">
+    <a href="javascript:void(0)" onclick="closeMenu()">✖ Close</a>
+    <a href="index.html">Home</a>
+    <a href="profile.html">Profile</a>
+    <a href="exercises.html">Exercises</a>
+    <a href="plans.html">Workout Plans</a>
+    <a href="bmi.html">BMI Calculator</a>
+</div>
+
+<section class="content">
+
+    <h3>Select Your Workout Level</h3>
+
+    <select id="level">
+        <option value="">-- Select Level --</option>
+        <option value="beginner">Beginner</option>
+        <option value="intermediate">Intermediate</option>
+        <option value="advanced">Advanced</option>
+    </select>
+
+    <br><br>
+    <button onclick="showPlan()">Show Workout Plan</button>
+
+    <hr>
+
+    <!-- Beginner -->
+   <div id="beginner" style="display:none;">
+    <h3>Beginner Workout Plan</h3>
+    <ul>
+        <li>Jumping Jacks – 20 reps</li>
+        <li>Arm Circles – 30 seconds</li>
+        <li>Wall Push Ups – 12 reps</li>
+        <li>Bodyweight Squats – 15 reps</li>
+        <li>Standing Knee Raises – 20 reps</li>
+        <li>Seated Leg Raises – 15 reps</li>
+        <li>Plank – 20 seconds</li>
+        <li>Cool Down Stretch – 2 minutes</li>
+    </ul>
+</div>
+
+    <!-- Intermediate -->
+    <div id="intermediate" style="display:none;">
+    <h3>Intermediate Workout Plan</h3>
+    <ul>
+        <li>Jump Squats – 20 reps</li>
+        <li>Push Ups – 20 reps</li>
+        <li>Mountain Climbers – 30 seconds</li>
+        <li>Lunges – 20 reps</li>
+        <li>High Knees – 30 seconds</li>
+        <li>Plank Shoulder Taps – 20 reps</li>
+        <li>Bicycle Crunches – 20 reps</li>
+        <li>Plank – 40 seconds</li>
+         <li>Pull ups - 8 reps </li>
+        <li>Stretching – 3 minutes</li>
+       
+    </ul>
+</div>
+
+    <!-- Advanced -->
+    <div id="advanced" style="display:none;">
+    <h3>Advanced Workout Plan</h3>
+    <ul>
+        <li>Burpees – 25 reps</li>
+        <li>Diamond Push Ups – 25 reps</li>
+        <li>Pistol Squats – 15 reps</li>
+        <li>Jump Lunges – 20 reps</li>
+        <li>Mountain Climbers – 45 seconds</li>
+        <li>Plank Jacks – 30 reps</li>
+        <li>Russian Twists – 30 reps</li>
+        <li>Leg Raises – 20 reps</li>
+        <li>Plank – 60 seconds</li>
+        <li>Pull ups - 12 reps</li>
+        <li>Cool Down Stretch – 5 minutes</li>
+      
+    </ul>
+</div>
+
+</section>
+
+<script src="js/menu.js"></script>
+
+<script>
+function showPlan() {
+    let level = document.getElementById("level").value;
+
+    document.getElementById("beginner").style.display = "none";
+    document.getElementById("intermediate").style.display = "none";
+    document.getElementById("advanced").style.display = "none";
+
+    if (level === "beginner") {
+        document.getElementById("beginner").style.display = "block";
+    } 
+    else if (level === "intermediate") {
+        document.getElementById("intermediate").style.display = "block";
+    } 
+    else if (level === "advanced") {
+        document.getElementById("advanced").style.display = "block";
+    }
+}
+</script>
+
+</body>
+</html>
